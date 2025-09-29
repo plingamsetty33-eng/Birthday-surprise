@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday My Love ❤️</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+  color: white;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+/* Twinkling stars background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+  opacity: 0.4;
+  animation: twinkle 6s infinite alternate;
+  z-index: 0;
+}
+@keyframes twinkle { from {opacity:0.3;} to {opacity:0.6;} }
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: 90%;
+  max-width: 700px;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(255, 192, 203, 0.5);
+  text-align: center;
+  animation: fadeSlideIn 1.2s ease forwards;
+  opacity: 0;
+  transform: translateY(40px);
+}
+@keyframes fadeSlideIn { to { opacity:1; transform:translateY(0); } }
+
+.glow {
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(255,0,128,0.6), transparent);
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: floaty 6s ease-in-out infinite alternate;
+  z-index: 0;
+}
+@keyframes floaty { from {transform:translateY(0px) scale(1);} to {transform:translateY(20px) scale(1.05);} }
+
+h1 {
+  font-size: 2.5em;
+  margin: 0 0 20px 0;
+  animation: heartbeat 2s infinite;
+}
+@keyframes heartbeat {0%,100%{transform:scale(1);}50%{transform:scale(1.1);color:#ff69b4;}}
+
+.message {
+  font-size: 1.2em;
+  margin-bottom: 30px;
+  min-height: 150px;
+  border-left: 4px solid pink;
+  padding-left: 15px;
+  text-align: left;
+}
+
+.reveal-btn {
+  display: inline-block;
+  background: #ff69b4;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-size: 1.2em;
+  cursor: pointer;
+  color: white;
+  animation: pulse 1.5s infinite;
+  transition: transform 0.2s ease;
+}
+@keyframes pulse {0%,100%{transform:scale(1);}50%{transform:scale(1.05);} }
+.reveal-btn:active { transform:scale(0.9); }
+
+footer { margin-top: 30px; font-style: italic; opacity:0.8; }
+
+canvas#confetti {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<canvas id="confetti"></canvas>
+<div class="container">
+  <h1>🎂 Happy Birthday My Love ❤️</h1>
+  <div class="message" id="message">Oye my Darling... I wrote you something special. Press the button to see it. 💕</div>
+  <button class="reveal-btn" onclick="revealSurprise()">Open your surprise ❤️</button>
+  <footer>
+    With all my love,<br>— Your Wify ❤️
+  </footer>
+</div>
+
+<script>
+// Typewriter effect
+function typeWriterEffect(element,text,speed=50){
+  let i=0; element.innerHTML="";
+  function typing(){ if(i<text.length){ element.innerHTML+=text.charAt(i); i++; setTimeout(typing,speed); } }
+  typing();
+}
+
+// Confetti
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+let pieces=[];
+function ConfettiPiece(){ this.x=Math.random()*canvas.width; this.y=Math.random()*canvas.height-canvas.height; this.size=Math.random()*8+4; this.speed=Math.random()*3+2; this.color=`hsl(${Math.random()*360},100%,50%)`; }
+function updateConfetti(){ ctx.clearRect(0,0,canvas.width,canvas.height); for(let i=0;i<pieces.length;i++){ let p=pieces[i]; p.y+=p.speed; if(p.y>canvas.height){ pieces[i]=new ConfettiPiece(); pieces[i].y=0; } ctx.fillStyle=p.color; ctx.fillRect(p.x,p.y,p.size,p.size);} requestAnimationFrame(updateConfetti);}
+function startConfetti(){ pieces=[]; for(let i=0;i<150;i++) pieces.push(new ConfettiPiece()); updateConfetti(); }
+
+// Surprise reveal
+function revealSurprise(){
+  const msg=document.getElementById("message");
+  const surpriseText=`Happy Birthday, Bangaram💕
+This is the first birthday kanna that we are celebrating together it feels so special to me🫂. Firstly onething Bujji Thanks for coming into my life bangaram❤️🫂. From the day you came into my life, everything has felt brighter, happier,You made my life meaningful Bangaram😘🫂
+You are my comfort🫂, my joy😄, my favorite part of every day🥰,my day starts with your good morning and ends with your good night it is a pure blessing from god because i found a diamond who lives for me❤️🫂.Your my everythingBangaram💕 Your smile makes my world warm, your touch makes me feel safe, and your love makes me complete. I can’t imagine my life without you bangaram dont leave my hand stay with me in all situations🤌❤️🫀🫂.
+On your birthday, I don’t just wish you happiness I wish you endless love, dreams that come true, and a life filled with beautiful moments these all happends with me throught our last breath🫂🫂.
+On this day, I celebrate not only for the day you were born, but for the amazing person who came for me❤️🫂, and for the love we share❤️❤️❤️. I hope this is the first of many birthdays we celebrate together, side by side, for the rest of our lives❤️🫀🫂.finally okkati bangaram koncham baga thini body penchuraa bakkoda😅😂
+With all my love Forever and always,ummmmmaaaaaaaaaaa💋💋💋💋💋💋💋💋💋💋💋
+Love you kanna❤️🫂`;
+  typeWriterEffect(msg,surpriseText,30);
+  startConfetti();
+}
+</script>
+</body>
+</html>
